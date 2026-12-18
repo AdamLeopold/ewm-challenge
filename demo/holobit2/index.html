@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HoloBit 2.0 · 演示</title>
+<meta name="robots" content="noindex">
+<script>
+if (location.hash !== '#demo') history.replaceState(null, '', '#demo');
+/* no server here: the demo's scripted agent needs none, so local API calls get an empty answer instead of a 404 */
+(f => { window.fetch = (u, o) => /^\/api\//.test(String(u)) ? Promise.resolve(new Response('{}', { headers: { 'Content-Type': 'application/json' } })) : f(u, o); })(window.fetch.bind(window));
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/stage.css">
+<link rel="stylesheet" href="css/shell.css">
+<style>
+.hb2-demo .dock, .hb2-demo .top .acts, .hb2-demo #ideas, .hb2-demo .it.struct .fix, .hb2-demo .it.propose .fix, .hb2-demo #popq .own { display: none !important; }
+.hb2-demo .top .brand { pointer-events: none; }
+.hb2-demo-bar { position: fixed; left: 12px; bottom: 12px; z-index: 60; display: flex; align-items: center; gap: 12px; width: min(400px, calc(100vw - 24px)); box-sizing: border-box;
+  padding: 10px 10px 10px 14px; border-radius: 14px; background: rgba(18, 22, 28, .82); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, .1); color: #c9d1d9; font-size: 12px; }
+.hb2-demo-bar span { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.hb2-demo-bar b { color: #5BC426; font-weight: 600; } .hb2-demo-bar i { font-style: normal; }
+.hb2-demo-bar button { flex: none; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18); color: #e6edf3; background: transparent; cursor: pointer; }
+.hb2-demo-bar button:hover { background: rgba(255, 255, 255, .08); }
+</style>
+</head>
+<body data-agent="idle" data-view="home">
+<div id="home" class="home" hidden></div>
+<div id="files" class="files" hidden></div>
+<div id="editor" class="editor" hidden>
+<header class="top">
+  <a class="brand" href="#/files" title="我的模型"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#5BC426" d="M3 3h4v18H3zM17 3h4v18h-4zM10 8h4v3h-4zM10 13h4v3h-4z"/></svg><b>HoloBit</b><span>2.0</span></a>
+  <nav class="crumb" id="crumb" aria-label="位置"></nav>
+  <div class="tabs" id="tabs" role="tablist" aria-label="场景"></div>
+  <div class="mid"><span id="saved"></span><span id="cost"></span></div>
+  <div class="acts"><button id="new">新建</button><button id="open">打开文件</button><button id="export" aria-haspopup="menu">导出 ▾</button><input id="file" type="file" accept=".json,application/json" hidden></div>
+</header>
+<main class="split">
+  <section class="talk">
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="live" id="live" hidden></div>
+    <div class="ideas" id="ideas" aria-label="例子"></div>
+    <footer class="dock">
+      <div class="composer">
+        <textarea id="text" rows="1" placeholder="输入文字，或点麦克风说话" autocomplete="off"></textarea>
+        <div class="cbar"><button id="mic" class="mic" aria-label="开始或停止说话"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>说话</span></button>
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <label class="lang"><select id="lang" aria-label="识别语言"><option value="zh-CN">中文</option><option value="en-US">English</option></select></label>
+          <button id="send" aria-label="发送"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
+      </div>
+    </footer>
+  </section>
+  <section class="stage" id="stage"></section>
+  <aside class="popq" id="popq" hidden aria-live="polite"></aside>
+</main>
+</div>
+<div id="dlg" class="dlg" hidden></div>
+<div id="menu" class="menu" hidden role="menu"></div>
+<div id="toast" class="toast" hidden role="status"></div>
+<script src="js/formula.js"></script>
+<script src="js/hb.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/llm.js"></script>
+<script src="js/canvas.js"></script>
+<script src="js/inspector.js"></script>
+<script src="js/agent.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/store.js"></script>
+<script src="js/tree.js"></script>
+<script src="js/examples.js"></script>
+<script src="js/app.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/lock.js"></script>
+</body>
+</html>
